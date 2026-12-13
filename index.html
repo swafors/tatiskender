@@ -457,6 +457,7 @@ h1 em{background:linear-gradient(110deg,#c9a56b,#f2d8a9,#b98b50);background-size
 <div class="overlay" id="overlay" onclick="closeCart()"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Sepetiniz"><div class="drawhead"><h3>Sepetiniz</h3><button class="close" onclick="closeCart()">×</button></div><div class="cartitems" id="cartItems"></div><div class="cartfoot"><div class="total"><span>Toplam</span><span id="cartTotal">₺0</span></div><button class="checkout" onclick="demoCheckout()">SİPARİŞ ÖZETİNİ GÖR</button><div class="disclaimer">Demo amaçlıdır. Bu sürümde gerçek sipariş veya ödeme gönderilmez.</div></div></aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Ürün ve sipariş detayları" onclick="if(event.target===this)closeModal()"><div class="modalbox" id="modalBox"></div></div>
 <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Yönetici paneli" onclick="if(event.target===this)closeAdmin()"><section class="admin-shell"><div class="admin-top"><div><h2>Tat Döner · Yönetim</h2><p>Menü, ürün ve kategori yönetimi</p></div><div style="display:flex;gap:8px;align-items:center"><button class="admin-logout" id="logoutBtn" style="display:none" onclick="logoutAdmin()">ÇIKIŞ</button><button class="close" onclick="closeAdmin()">×</button></div></div><div class="admin-body" id="adminBody"></div></section></div><div class="admin-toast" id="adminToast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const defaultCategories=['Özel Menüler','Et Döner','Tavuk Döner','İskender','Dürümler','Yan Ürünler','İçecekler'];
 const defaultProducts=[
@@ -524,7 +525,7 @@ function repairMenuData(){
 }
 const money=n=>'₺'+Number(n).toLocaleString('tr-TR');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderFilters(){const el=document.getElementById('filters');el.innerHTML=['Tümü',...categories].map(c=>`<button class="filter ${active===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
-function renderMenu(){renderFilters();const q=document.getElementById('search').value.toLocaleLowerCase('tr-TR').trim();const filtered=products.filter(p=>(active==='Tümü'||p.cat===active)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('tr-TR').includes(q)));const groups=categories.filter(g=>filtered.some(p=>p.cat===g));let html='';groups.forEach(g=>{const list=filtered.filter(p=>p.cat===g);html+=`<section class="reveal" ${g.toLocaleLowerCase('tr-TR')==='özel menüler'?'id="special-menu-category"':''}><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length} LEZZET</small></div><div class="grid">`;list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.07}s"><div class="photo"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag)}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc)}</p><div class="itembottom"><button class="detail" onclick="showDetail(${Number(p.id)})">Ürün detayları</button><button class="add" aria-label="Sepete ekle" onclick="add(${Number(p.id)})">+</button></div></div></article>`});html+='</div></section>'});document.getElementById('menu').innerHTML=html;document.getElementById('empty').style.display=filtered.length?'none':'block';observeReveals()}
+function renderMenu(){renderFilters();const q=document.getElementById('search').value.toLocaleLowerCase('tr-TR').trim();const filtered=products.filter(p=>(active==='Tümü'||p.cat===active)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('tr-TR').includes(q)));const groups=categories.filter(g=>filtered.some(p=>p.cat===g));let html='';groups.forEach(g=>{const list=filtered.filter(p=>p.cat===g);html+=`<section class="reveal" ${g.toLocaleLowerCase('tr-TR')==='özel menüler'?'id="special-menu-category"':''}><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length} LEZZET</small></div><div class="grid">`;list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.07}s"><div class="photo"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag)}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc)}</p><div class="itembottom"><button class="detail" onclick="showDetail('${esc(p.id)}')">Ürün detayları</button><button class="add" aria-label="Sepete ekle" onclick="add('${esc(p.id)}')">+</button></div></div></article>`});html+='</div></section>'});document.getElementById('menu').innerHTML=html;document.getElementById('empty').style.display=filtered.length?'none':'block';observeReveals()}
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;active=b.dataset.cat;renderMenu()});
 let cartLineSequence=1;
 function add(id){showDetail(id)}
@@ -575,7 +576,7 @@ function logoutAdmin(){adminLogged=false;editingId=null;renderAdmin();}
 function productAdminHTML(){
  const p=editingId!==null?products.find(x=>String(x.id)===String(editingId)):null;
  const options=categories.map(c=>`<option value="${esc(c)}" ${p?.cat===c?'selected':''}>${esc(c)}</option>`).join('');
- return `<div class="admin-grid"><div class="admin-card"><h3>${p?'Ürünü düzenle':'Yeni ürün ekle'}</h3>${categories.length?`<form id="productForm" onkeydown="if(event.key==='Enter' && event.target.tagName!=='TEXTAREA'){event.preventDefault();saveProduct();}"><div class="field"><label>Ürün adı</label><input id="pName" required maxlength="70" placeholder="Örn. Et Döner Dürüm" value="${esc(p?.name||'')}"></div><div class="field"><label>Kategori</label><select id="pCat" required>${options}</select></div><div class="field-row"><div class="field"><label>Fiyat (₺)</label><input id="pPrice" type="number" min="0" step="0.01" required value="${p?.price??''}" placeholder="250"></div><div class="field"><label>Etiket (isteğe bağlı)</label><input id="pTag" maxlength="30" value="${esc(p?.tag||'')}" placeholder="Çok sevilen"></div></div><div class="field"><label>Açıklama</label><textarea id="pDesc" maxlength="220" placeholder="Ürünün kısa açıklaması...">${esc(p?.desc||'')}</textarea></div><div class="custom-admin-note"><b>Ürün özelleştirme ayarları</b><br>Her satıra bir seçenek yaz. Biçim: <b>Seçenek adı|ek ücret</b><br>Örnek: Normal|0 veya 1.5 Porsiyon|60. Porsiyon seçeneklerinde müşteri birini seçer; ekstralarda birden fazla seçim yapabilir. Bu alanları boş bırakırsan ürün özelleştirmesiz görünür.</div><div class="field"><label>Porsiyon seçenekleri (isteğe bağlı)</label><textarea id="pPortions" rows="4" placeholder="Normal|0&#10;1.5 Porsiyon|60&#10;Duble|110">${esc((p?.portions||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div><div class="field"><label>Ekstra seçenekleri (isteğe bağlı)</label><textarea id="pExtras" rows="4" placeholder="Ekstra kaşar|25&#10;Ekstra sos|10">${esc((p?.extras||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div><div class="field"><label>Fotoğraf URL adresi</label><input id="pImg" type="url" value="${esc(p?.img||'')}" placeholder="https://..."></div><button class="primary-btn" type="button" onclick="saveProduct()">${p?'DEĞİŞİKLİKLERİ KAYDET':'ÜRÜNÜ MENÜYE EKLE'}</button>${p?'<button class="secondary-btn" type="button" data-action="cancel-edit" style="margin-left:6px">VAZGEÇ</button>':''}</form>`:'<p class="admin-hint">Önce “Kategori yönetimi” sekmesinden en az bir kategori oluşturmalısın.</p>'}<p class="admin-hint">Ürünler ve düzenlemeler bu tarayıcıda saklanır. Fotoğraf için herkese açık bir görsel bağlantısı kullanın.</p></div><div class="admin-card"><h3>Menüdeki ürünler <span style="font:600 12px 'DM Sans';color:#8a7e71">(${products.length})</span></h3><div class="product-list">${products.map(p=>`<div class="admin-product"><img src="${esc(p.img)}" alt="" onerror="this.style.visibility='hidden'"><div class="admin-product-info"><strong>${esc(p.name)}</strong><small>${esc(p.cat)} · ${money(p.price)}</small></div><div class="admin-actions"><button type="button" class="edit-btn" data-action="edit-product" data-id="${esc(p.id)}">Düzenle</button><button type="button" class="delete-btn" data-action="delete-product" data-id="${esc(p.id)}">Sil</button></div></div>`).join('')||'<p class="admin-hint">Henüz ürün yok. İlk ürününü ekle.</p>'}</div></div></div>`;
+ return `<div class="admin-grid"><div class="admin-card"><h3>${p?'Ürünü düzenle':'Yeni ürün ekle'}</h3>${categories.length?`<form id="productForm" onkeydown="if(event.key==='Enter' && event.target.tagName!=='TEXTAREA'){event.preventDefault();saveProduct();}"><div class="field"><label>Ürün adı</label><input id="pName" required maxlength="70" placeholder="Örn. Et Döner Dürüm" value="${esc(p?.name||'')}"></div><div class="field"><label>Kategori</label><select id="pCat" required>${options}</select></div><div class="field-row"><div class="field"><label>Fiyat (₺)</label><input id="pPrice" type="number" min="0" step="0.01" required value="${p?.price??''}" placeholder="250"></div><div class="field"><label>Etiket (isteğe bağlı)</label><input id="pTag" maxlength="30" value="${esc(p?.tag||'')}" placeholder="Çok sevilen"></div></div><div class="field"><label>Açıklama</label><textarea id="pDesc" maxlength="220" placeholder="Ürünün kısa açıklaması...">${esc(p?.desc||'')}</textarea></div><div class="custom-admin-note"><b>Ürün özelleştirme ayarları</b><br>Her satıra bir seçenek yaz. Biçim: <b>Seçenek adı|ek ücret</b><br>Örnek: Normal|0 veya 1.5 Porsiyon|60. Porsiyon seçeneklerinde müşteri birini seçer; ekstralarda birden fazla seçim yapabilir. Bu alanları boş bırakırsan ürün özelleştirmesiz görünür.</div><div class="field"><label>Porsiyon seçenekleri (isteğe bağlı)</label><textarea id="pPortions" rows="4" placeholder="Normal|0&#10;1.5 Porsiyon|60&#10;Duble|110">${esc((p?.portions||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div><div class="field"><label>Ekstra seçenekleri (isteğe bağlı)</label><textarea id="pExtras" rows="4" placeholder="Ekstra kaşar|25&#10;Ekstra sos|10">${esc((p?.extras||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div><div class="field"><label>Ürün fotoğrafı (bilgisayardan seç)</label><input id="pImageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="admin-hint">JPG, PNG veya WEBP · En fazla 5 MB</small></div><div class="field"><label>Alternatif fotoğraf URL (isteğe bağlı)</label><input id="pImg" type="url" value="${esc(p?.img||'')}" placeholder="https://..."></div><button class="primary-btn" type="button" onclick="saveProduct()">${p?'DEĞİŞİKLİKLERİ KAYDET':'ÜRÜNÜ MENÜYE EKLE'}</button>${p?'<button class="secondary-btn" type="button" data-action="cancel-edit" style="margin-left:6px">VAZGEÇ</button>':''}</form>`:'<p class="admin-hint">Önce “Kategori yönetimi” sekmesinden en az bir kategori oluşturmalısın.</p>'}<p class="admin-hint">Ürünler Supabase veritabanına, fotoğraflar product-images depolama alanına kaydedilir.</p></div><div class="admin-card"><h3>Menüdeki ürünler <span style="font:600 12px 'DM Sans';color:#8a7e71">(${products.length})</span></h3><div class="product-list">${products.map(p=>`<div class="admin-product"><img src="${esc(p.img)}" alt="" onerror="this.style.visibility='hidden'"><div class="admin-product-info"><strong>${esc(p.name)}</strong><small>${esc(p.cat)} · ${money(p.price)}</small></div><div class="admin-actions"><button type="button" class="edit-btn" data-action="edit-product" data-id="${esc(p.id)}">Düzenle</button><button type="button" class="delete-btn" data-action="delete-product" data-id="${esc(p.id)}">Sil</button></div></div>`).join('')||'<p class="admin-hint">Henüz ürün yok. İlk ürününü ekle.</p>'}</div></div></div>`;
 }
 function categoryAdminHTML(){
  const rows=categories.map((c,i)=>{
@@ -773,6 +774,215 @@ function skipWelcome(){
  screen.remove();
 }
 (function showWelcome(){const screen=document.getElementById('welcomeScreen');if(!screen)return;let seen=false;try{seen=sessionStorage.getItem('tat_welcome_seen')==='1'}catch(e){}if(seen){screen.remove();return;}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){screen.classList.add('reduced');const enter=screen.querySelector('.welcome-enter');if(enter)enter.textContent='MENÜYÜ İNCELE';}})();
+
+/* ===== SUPABASE LIVE ADMIN INTEGRATION =====
+   Add the project's Project URL and anon/publishable key below.
+   Never place a service_role/secret key in this public HTML file.
+*/
+const SUPABASE_URL = 'https://bpyspcinvoqelvkzrctp.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_H9cLDFGOznSC_mQ6aAdLfQ_bPsyiGAJ';
+const supabaseReady = () =>
+  window.supabase && SUPABASE_URL.startsWith('https://') &&
+  !SUPABASE_URL.includes('PASTE_') && SUPABASE_ANON_KEY &&
+  !SUPABASE_ANON_KEY.includes('PASTE_');
+let sb = null;
+let currentAdminUser = null;
+let backendReady = false;
+
+function initSupabaseClient(){
+  if(!supabaseReady()) return false;
+  if(!sb) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  return true;
+}
+function mapRemoteProduct(row){
+  return {
+    id: row.id, name: row.name || '', cat: row.category || '',
+    price: Number(row.price || 0), desc: row.description || '',
+    tag: row.tag || '', img: row.image_url || '',
+    portions: Array.isArray(row.portions) ? row.portions : [],
+    extras: Array.isArray(row.extras) ? row.extras : []
+  };
+}
+async function loadRemoteMenu(){
+  if(!initSupabaseClient()) return;
+  const [catRes, productRes] = await Promise.all([
+    sb.from('categories').select('id,name,sort_order').order('sort_order',{ascending:true}),
+    sb.from('products').select('id,name,description,category,price,image_url,is_active,tag,portions,extras').eq('is_active',true).order('name',{ascending:true})
+  ]);
+  if(catRes.error) throw catRes.error;
+  if(productRes.error) throw productRes.error;
+  if(catRes.data?.length) categories = catRes.data.map(x=>x.name).filter(Boolean);
+  if(productRes.data?.length || catRes.data?.length) {
+    products = (productRes.data || []).map(mapRemoteProduct);
+    if(!categories.length) categories = [...new Set(products.map(p=>p.cat).filter(Boolean))];
+  }
+  backendReady = true;
+  renderMenu();
+}
+async function verifyAdminSession(){
+  if(!initSupabaseClient()) return false;
+  const {data:{user},error} = await sb.auth.getUser();
+  if(error || !user) return false;
+  const {data:profile,error:profileError} = await sb.from('profiles').select('role').eq('id',user.id).maybeSingle();
+  if(profileError) throw profileError;
+  if(profile?.role !== 'admin') {
+    await sb.auth.signOut();
+    throw new Error('Bu hesap yönetici yetkisine sahip değil.');
+  }
+  currentAdminUser = user;
+  adminLogged = true;
+  return true;
+}
+async function loginAdmin(){
+  const input=document.getElementById('adminPassword');
+  const error=document.getElementById('adminError');
+  const emailInput=document.getElementById('adminEmail');
+  if(!input || !emailInput) return;
+  if(!initSupabaseClient()){
+    if(error) error.textContent='Önce dosyanın başındaki Supabase URL ve anon/publishable key alanlarını doldurmalısın.';
+    return;
+  }
+  const email=emailInput.value.trim();
+  if(!email || !input.value){if(error)error.textContent='E-posta ve şifreni gir.';return;}
+  const {data,error:authError}=await sb.auth.signInWithPassword({email,password:input.value});
+  if(authError){if(error)error.textContent='Giriş başarısız: '+authError.message;return;}
+  try{
+    const {data:profile,error:profileError}=await sb.from('profiles').select('role').eq('id',data.user.id).maybeSingle();
+    if(profileError) throw profileError;
+    if(profile?.role!=='admin'){
+      await sb.auth.signOut();
+      throw new Error('Bu hesap admin olarak tanımlanmamış.');
+    }
+    currentAdminUser=data.user;adminLogged=true;
+    await loadRemoteMenu();
+    renderAdmin();toast('Yönetici girişi başarılı.');
+  }catch(e){
+    adminLogged=false;currentAdminUser=null;
+    if(error)error.textContent=e.message || 'Yönetici doğrulanamadı.';
+  }
+}
+async function logoutAdmin(){
+  if(sb) await sb.auth.signOut();
+  currentAdminUser=null;adminLogged=false;editingId=null;renderAdmin();
+}
+async function uploadProductImage(file,existingUrl){
+  if(!file) return existingUrl || '';
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('Yalnızca JPG, PNG veya WEBP fotoğraf yükleyebilirsin.');
+  if(file.size>5*1024*1024) throw new Error('Fotoğraf en fazla 5 MB olabilir.');
+  const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp' })[file.type];
+  const path=`${Date.now()}-${crypto.randomUUID()}.${ext}`;
+  const {error}=await sb.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});
+  if(error) throw error;
+  const {data}=sb.storage.from('product-images').getPublicUrl(path);
+  return data.publicUrl;
+}
+function remoteProductPayload(p){
+  return {
+    name:p.name, description:p.desc || '', category:p.cat, price:p.price,
+    image_url:p.img || null, is_active:true, tag:p.tag || '',
+    portions:p.portions || [], extras:p.extras || []
+  };
+}
+async function saveProduct(){
+  if(!sb || !currentAdminUser){toast('Önce yönetici girişi yap.');return false;}
+  const name=(document.getElementById('pName')?.value||'').trim();
+  const cat=(document.getElementById('pCat')?.value||'').trim();
+  const priceText=(document.getElementById('pPrice')?.value||'').trim();
+  const price=Number(priceText), desc=(document.getElementById('pDesc')?.value||'').trim();
+  const tag=(document.getElementById('pTag')?.value||'').trim();
+  const url=(document.getElementById('pImg')?.value||'').trim();
+  const file=document.getElementById('pImageFile')?.files?.[0] || null;
+  const parseOptions=(value,label)=>{
+    const rows=String(value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out=[];
+    if(rows.length>20){toast(label+' alanına en fazla 20 seçenek ekleyebilirsin.');return null;}
+    for(let i=0;i<rows.length;i++){
+      const parts=rows[i].split('|'),optionName=(parts[0]||'').trim();
+      const raw=(parts[1]??'0').trim().replace(/\s/g,'').replace(',','.'),n=Number(raw);
+      if(parts.length>2||!optionName||!Number.isFinite(n)||n<0){toast(label+' alanındaki '+(i+1)+'. satırı düzelt.');return null;}
+      out.push({name:optionName,price:n});
+    } return out;
+  };
+  const portions=parseOptions(document.getElementById('pPortions')?.value,'Porsiyon');
+  const extras=parseOptions(document.getElementById('pExtras')?.value,'Ekstra');
+  if(portions===null||extras===null)return false;
+  if(!name||!cat||!Number.isFinite(price)||price<0){toast('Ürün adı, kategori ve geçerli fiyat zorunludur.');return false;}
+  if(url && !/^https?:\/\//i.test(url)){toast('Fotoğraf URL adresi https:// ile başlamalı.');return false;}
+  const old=editingId!==null?products.find(x=>String(x.id)===String(editingId)):null;
+  try{
+    const image=await uploadProductImage(file,url || old?.img || '');
+    const payload=remoteProductPayload({name,cat,price,desc,tag,img:image,portions,extras});
+    let result;
+    if(old) result=await sb.from('products').update(payload).eq('id',old.id).select().single();
+    else result=await sb.from('products').insert(payload).select().single();
+    if(result.error) throw result.error;
+    editingId=null;
+    await loadRemoteMenu();renderAdmin();updateCart();
+    showSuccessScreen(old?'Ürün bilgileri Supabase üzerinde güncellendi.':'Ürün Supabase’e eklendi.');
+  }catch(e){toast('Kaydedilemedi: '+(e.message||'Bilinmeyen hata'));console.error(e);}
+  return false;
+}
+async function deleteProduct(id){
+  const p=products.find(x=>String(x.id)===String(id));
+  if(!p || !confirm('“'+p.name+'” menüden silinsin mi?'))return;
+  try{
+    const {error}=await sb.from('products').update({is_active:false}).eq('id',p.id);
+    if(error)throw error;
+    await loadRemoteMenu();renderAdmin();updateCart();showSuccessScreen('Ürün menüden kaldırıldı.');
+  }catch(e){toast('Silinemedi: '+e.message);}
+}
+async function addCategory(){
+  const input=document.getElementById('newCategory'),name=input?.value.trim();
+  if(!name){toast('Lütfen kategori adını yaz.');return;}
+  if(categories.some(c=>c.toLocaleLowerCase('tr-TR')===name.toLocaleLowerCase('tr-TR'))){toast('Bu kategori zaten mevcut.');return;}
+  try{
+    const {error}=await sb.from('categories').insert({name,sort_order:categories.length});
+    if(error)throw error;
+    await loadRemoteMenu();renderAdmin();showSuccessScreen('Kategori Supabase’e eklendi.');
+  }catch(e){toast('Kategori eklenemedi: '+e.message);}
+}
+async function saveCategoryRename(index){
+  const oldName=categories[index],input=document.getElementById('categoryEditInput'),name=input?.value.trim();
+  if(!oldName||!name){toast('Kategori adı boş bırakılamaz.');return;}
+  if(categories.some((c,i)=>i!==index&&c.toLocaleLowerCase('tr-TR')===name.toLocaleLowerCase('tr-TR'))){toast('Bu isimde başka kategori var.');return;}
+  try{
+    const {data:row,error:findError}=await sb.from('categories').select('id').eq('name',oldName).single();
+    if(findError)throw findError;
+    const {error}=await sb.from('categories').update({name}).eq('id',row.id);
+    if(error)throw error;
+    const {error:productError}=await sb.from('products').update({category:name}).eq('category',oldName);
+    if(productError)throw productError;
+    editingCategoryIndex=null;await loadRemoteMenu();renderAdmin();showSuccessScreen('Kategori adı güncellendi.');
+  }catch(e){toast('Kategori güncellenemedi: '+e.message);}
+}
+async function deleteCategory(index){
+  const name=categories[index];if(!name)return;
+  if(products.some(p=>p.cat===name)){toast('Bu kategoride ürün var. Önce ürünleri başka kategoriye taşı.');return;}
+  if(!confirm('“'+name+'” kategorisi silinsin mi?'))return;
+  try{
+    const {error}=await sb.from('categories').delete().eq('name',name);
+    if(error)throw error;
+    editingCategoryIndex=null;await loadRemoteMenu();renderAdmin();showSuccessScreen('Kategori silindi.');
+  }catch(e){toast('Kategori silinemedi: '+e.message);}
+}
+function renderAdmin(){
+  const body=document.getElementById('adminBody'),logout=document.getElementById('logoutBtn');
+  logout.style.display=adminLogged?'inline-block':'none';
+  if(!adminLogged){
+    body.innerHTML=`<div class="admin-login"><div class="lock">🔐</div><h3>Yönetici girişi</h3><p>Tat Döner menüsünü Supabase yönetici hesabınla düzenle.</p><form id="adminLoginForm" autocomplete="on" onsubmit="return handleAdminLogin(event)"><input id="adminEmail" type="email" placeholder="Yönetici e-postası" autocomplete="username" required><input id="adminPassword" type="password" placeholder="Yönetici şifresi" autocomplete="current-password" required><button class="primary-btn" type="submit">PANELE GİRİŞ YAP</button></form><div class="admin-error" id="adminError"></div><p class="admin-hint">Giriş, Supabase Authentication üzerinden doğrulanır.</p></div>`;
+    return;
+  }
+  body.innerHTML=`<div class="admin-tabs"><button type="button" class="admin-tab ${adminTab==='products'?'active':''}" data-admin-tab="products">Ürün yönetimi</button><button type="button" class="admin-tab ${adminTab==='categories'?'active':''}" data-admin-tab="categories">Kategori yönetimi</button></div>${adminTab==='products'?productAdminHTML():categoryAdminHTML()}`;
+}
+async function handleAdminLogin(event){if(event)event.preventDefault();await loginAdmin();return false;}
+
+/* On initial visit, public menu reads active products/categories from Supabase.
+   If credentials are not yet filled, the original demo menu remains visible. */
+(async()=>{
+  if(!initSupabaseClient()) return;
+  try{await loadRemoteMenu();}
+  catch(e){console.error('Supabase menu load failed:',e);toast('Menü verileri yüklenemedi: '+e.message);}
+})();
+
 renderMenu();updateCart();observeReveals();
 
 /* Premium motion helpers — progressively enhanced and reduced-motion aware. */
