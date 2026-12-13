@@ -419,6 +419,12 @@ h1 em{background:linear-gradient(110deg,#c9a56b,#f2d8a9,#b98b50);background-size
  .welcome-transition-copy{display:none}
 }
 
+
+/* Mobile category navigation: horizontally scrollable pills with full labels. */
+#filters.filters{display:flex;flex-wrap:nowrap;align-items:center;gap:9px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;padding:5px 2px 14px;}
+#filters.filters::-webkit-scrollbar{display:none;}
+#filters.filters .filter{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;flex-shrink:0;width:auto;min-width:max-content;max-width:none;white-space:nowrap;word-break:keep-all;overflow:visible;padding:11px 17px;line-height:1.2;}
+@media(max-width:760px){#filters.filters{gap:8px;margin-right:-2px;padding-bottom:15px;}#filters.filters .filter{font-size:13px;padding:12px 17px;}}
 </style></head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-label="Tat Döner özel menü karşılaması">
