@@ -424,6 +424,9 @@ h1 em{background:linear-gradient(110deg,#c9a56b,#f2d8a9,#b98b50);background-size
 #filters.filters{display:flex;flex-wrap:nowrap;align-items:center;gap:9px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;padding:5px 2px 14px;}
 #filters.filters::-webkit-scrollbar{display:none;}
 #filters.filters .filter{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;flex-shrink:0;width:auto;min-width:max-content;max-width:none;white-space:nowrap;word-break:keep-all;overflow:visible;padding:11px 17px;line-height:1.2;}
+#filters.filters{scroll-snap-type:x proximity;scroll-padding-inline:8px;}
+#filters.filters .filter{scroll-snap-align:start;-webkit-tap-highlight-color:transparent;touch-action:pan-x;}
+#filters.filters .filter:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 @media(max-width:760px){#filters.filters{gap:8px;margin-right:-2px;padding-bottom:15px;}#filters.filters .filter{font-size:13px;padding:12px 17px;}}
 </style></head>
 <body>
@@ -530,9 +533,39 @@ function repairMenuData(){
  try{localStorage.setItem('tat_categories',JSON.stringify(categories));localStorage.setItem('tat_products',JSON.stringify(products));}catch(e){/* storage feedback occurs when the user saves */}
 }
 const money=n=>'₺'+Number(n).toLocaleString('tr-TR');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderFilters(){const el=document.getElementById('filters');el.innerHTML=['Tümü',...categories].map(c=>`<button class="filter ${active===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+let renderedFilterSignature='';
+function renderFilters(){
+ const el=document.getElementById('filters');if(!el)return;
+ const items=['Tümü',...categories];
+ const signature=items.join('\u001f');
+ // Rebuild only when the category list changes. On a normal tap, keep the
+ // existing buttons in the DOM so mobile browsers cannot retarget a touch
+ // while the clicked element is being replaced.
+ if(signature!==renderedFilterSignature){
+  el.innerHTML=items.map(c=>`<button type="button" class="filter ${active===c?'active':''}" data-cat="${esc(c)}" aria-pressed="${active===c?'true':'false'}">${esc(c)}</button>`).join('');
+  renderedFilterSignature=signature;
+ }else{
+  el.querySelectorAll('button[data-cat]').forEach(button=>{
+   const selected=button.dataset.cat===active;
+   button.classList.toggle('active',selected);
+   button.setAttribute('aria-pressed',selected?'true':'false');
+  });
+ }
+}
 function renderMenu(){renderFilters();const q=document.getElementById('search').value.toLocaleLowerCase('tr-TR').trim();const filtered=products.filter(p=>(active==='Tümü'||p.cat===active)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('tr-TR').includes(q)));const groups=categories.filter(g=>filtered.some(p=>p.cat===g));let html='';groups.forEach(g=>{const list=filtered.filter(p=>p.cat===g);html+=`<section class="reveal" ${g.toLocaleLowerCase('tr-TR')==='özel menüler'?'id="special-menu-category"':''}><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length} LEZZET</small></div><div class="grid">`;list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.07}s"><div class="photo"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag)}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc)}</p><div class="itembottom"><button class="detail" onclick="showDetail('${esc(p.id)}')">Ürün detayları</button><button class="add" aria-label="Sepete ekle" onclick="add('${esc(p.id)}')">+</button></div></div></article>`});html+='</div></section>'});document.getElementById('menu').innerHTML=html;document.getElementById('empty').style.display=filtered.length?'none':'block';observeReveals()}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;active=b.dataset.cat;renderMenu()});
+let lastCategoryTap={value:null,time:0};
+document.getElementById('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cat]');
+ if(!b||!e.currentTarget.contains(b))return;
+ const now=Date.now(),value=b.dataset.cat;
+ // Ignore duplicate synthetic clicks occasionally emitted by mobile browsers
+ // for one physical tap; a different category remains immediately selectable.
+ if(lastCategoryTap.value===value&&now-lastCategoryTap.time<350)return;
+ lastCategoryTap={value,time:now};
+ if(active===value)return;
+ active=value;
+ renderMenu();
+},{passive:true});
 let cartLineSequence=1;
 function add(id){showDetail(id)}
 function addConfiguredToCart(id){
