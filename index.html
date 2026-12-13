@@ -541,7 +541,6 @@ function repairMenuData(){
 const money=n=>'₺'+Number(n).toLocaleString('tr-TR');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let renderedFilterSignature='';
 let categoryRailOffset=0;
-const categoryKey=value=>String(value??'').trim().toLocaleLowerCase('tr-TR');
 function updateCategoryRail(){
  const viewport=document.getElementById('filterViewport');
  const track=document.getElementById('filters');
@@ -552,71 +551,63 @@ function updateCategoryRail(){
  categoryRailOffset=Math.max(0,Math.min(categoryRailOffset,max));
  track.style.transform=`translate3d(${-categoryRailOffset}px,0,0)`;
  if(prev)prev.disabled=categoryRailOffset<=1;
- if(next)next.disabled=max<=1||categoryRailOffset>=max-1;
+ if(next)next.disabled=categoryRailOffset>=max-1;
 }
 function moveCategoryRail(direction){
  const viewport=document.getElementById('filterViewport');
  const track=document.getElementById('filters');
- if(!viewport||!track||!Number.isFinite(Number(direction)))return;
- const max=Math.max(0,track.scrollWidth-viewport.clientWidth);
- const step=Math.max(120,viewport.clientWidth*.72);
- categoryRailOffset=Math.max(0,Math.min(max,categoryRailOffset+Math.sign(Number(direction))*step));
- track.style.transform=`translate3d(${-categoryRailOffset}px,0,0)`;
+ if(!viewport||!track)return;
+ const buttons=[...track.querySelectorAll('.filter')];
+ const current=categoryRailOffset;
+ const target=Math.max(0,Math.min(track.scrollWidth-viewport.clientWidth,current+direction*Math.max(120,viewport.clientWidth*.72)));
+ categoryRailOffset=target;
+ track.style.transform=`translate3d(${-target}px,0,0)`;
  updateCategoryRail();
 }
-function selectMenuCategory(value){
- if(typeof value!=='string')return;
- const selected=['Tümü',...categories].find(c=>categoryKey(c)===categoryKey(value));
- if(!selected)return;
+function selectMenuCategory(index){
+ const i=Number(index);
+ if(!Number.isInteger(i)||i<0||i>categories.length)return;
+ const selected=i===0?'Tümü':categories[i-1];
+ if(typeof selected!=='string')return;
  active=selected;
  renderMenu();
 }
 function renderFilters(){
  const el=document.getElementById('filters');if(!el)return;
+ // Tek bir event handler kullan: butonların eski closure'ları veya kategori metni
+ // üzerinden yanlış eşleşme ihtimalini ortadan kaldır.
+ if(!el.dataset.categoryClickBound){
+  el.addEventListener('click',event=>{
+   const button=event.target.closest('button[data-category-index]');
+   if(!button||!el.contains(button))return;
+   event.preventDefault();
+   event.stopPropagation();
+   selectMenuCategory(button.dataset.categoryIndex);
+  });
+  el.dataset.categoryClickBound='1';
+ }
  const items=['Tümü',...categories];
  const signature=items.join('\u001f');
  if(signature!==renderedFilterSignature){
   el.replaceChildren();
-  items.forEach(category=>{
+  items.forEach((category,index)=>{
    const button=document.createElement('button');
-   button.type='button';button.className='filter';button.dataset.cat=category;
+   button.type='button';
+   button.className='filter';
+   button.dataset.categoryIndex=String(index);
    button.textContent=category;
-   button.setAttribute('aria-pressed',active===category?'true':'false');
-   if(active===category)button.classList.add('active');
-   button.addEventListener('click',event=>{
-    event.preventDefault();event.stopPropagation();
-    selectMenuCategory(button.dataset.cat);
-   });
    el.appendChild(button);
   });
   renderedFilterSignature=signature;
- }else{
-  el.querySelectorAll('button.filter').forEach(button=>{
-   const selected=button.dataset.cat===active;
-   button.classList.toggle('active',selected);
-   button.setAttribute('aria-pressed',selected?'true':'false');
-  });
  }
+ el.querySelectorAll('button[data-category-index]').forEach(button=>{
+  const selected=Number(button.dataset.categoryIndex)===(active==='Tümü'?0:categories.findIndex(c=>c===active)+1);
+  button.classList.toggle('active',selected);
+  button.setAttribute('aria-pressed',selected?'true':'false');
+ });
  requestAnimationFrame(updateCategoryRail);
 }
-function renderMenu(){
- renderFilters();
- const search=document.getElementById('search');
- const q=(search?.value||'').toLocaleLowerCase('tr-TR').trim();
- const selectedKey=categoryKey(active);
- const filtered=products.filter(p=>(selectedKey===categoryKey('Tümü')||categoryKey(p.cat)===selectedKey)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('tr-TR').includes(q)));
- const groups=categories.filter(g=>filtered.some(p=>categoryKey(p.cat)===categoryKey(g)));
- let html='';
- groups.forEach(g=>{
-  const list=filtered.filter(p=>categoryKey(p.cat)===categoryKey(g));
-  html+=`<section class="reveal" ${categoryKey(g)==='özel menüler'?'id="special-menu-category"':''}><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length} LEZZET</small></div><div class="grid">`;
-  list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.07}s"><div class="photo"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag)}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc)}</p><div class="itembottom"><button class="detail" onclick="showDetail('${esc(p.id)}')">Ürün detayları</button><button class="add" aria-label="Sepete ekle" onclick="add('${esc(p.id)}')">+</button></div></div></article>`});
-  html+='</div></section>';
- });
- document.getElementById('menu').innerHTML=html;
- document.getElementById('empty').style.display=filtered.length?'none':'block';
- observeReveals();
-}
+function renderMenu(){renderFilters();const q=document.getElementById('search').value.toLocaleLowerCase('tr-TR').trim();const filtered=products.filter(p=>(active==='Tümü'||p.cat===active)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('tr-TR').includes(q)));const groups=categories.filter(g=>filtered.some(p=>p.cat===g));let html='';groups.forEach(g=>{const list=filtered.filter(p=>p.cat===g);html+=`<section class="reveal" ${g.toLocaleLowerCase('tr-TR')==='özel menüler'?'id="special-menu-category"':''}><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length} LEZZET</small></div><div class="grid">`;list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.07}s"><div class="photo"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag)}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc)}</p><div class="itembottom"><button class="detail" onclick="showDetail('${esc(p.id)}')">Ürün detayları</button><button class="add" aria-label="Sepete ekle" onclick="add('${esc(p.id)}')">+</button></div></div></article>`});html+='</div></section>'});document.getElementById('menu').innerHTML=html;document.getElementById('empty').style.display=filtered.length?'none':'block';observeReveals()}
 window.addEventListener('resize',()=>requestAnimationFrame(updateCategoryRail),{passive:true});
 let cartLineSequence=1;
 function add(id){showDetail(id)}
@@ -902,17 +893,10 @@ async function loadRemoteMenu(){
   ]);
   if(catRes.error) throw catRes.error;
   if(productRes.error) throw productRes.error;
-  if(catRes.data?.length) categories = catRes.data.map(x=>String(x.name||'').trim()).filter(Boolean);
-  // Özel Menüler filtresi her zaman ayrı kalır; veritabanındaki kategori sırası/yanıtı bunu ezemez.
-  if(!categories.some(c=>categoryKey(c)==='özel menüler')) categories.unshift('Özel Menüler');
-  if(productRes.data) {
-    products = productRes.data.map(mapRemoteProduct).filter(p=>p.name && p.cat);
-    // Veritabanındaki yazım boşluk/büyük-küçük harf farkları filtreyi yanlış kategoriye düşürmesin.
-    products.forEach(p=>{
-      const canonical=categories.find(c=>categoryKey(c)===categoryKey(p.cat));
-      if(canonical)p.cat=canonical;
-      else categories.push(p.cat);
-    });
+  if(catRes.data?.length) categories = catRes.data.map(x=>x.name).filter(Boolean);
+  if(productRes.data?.length || catRes.data?.length) {
+    products = (productRes.data || []).map(mapRemoteProduct);
+    if(!categories.length) categories = [...new Set(products.map(p=>p.cat).filter(Boolean))];
   }
   backendReady = true;
   renderMenu();
