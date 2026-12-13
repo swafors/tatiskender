@@ -420,14 +420,16 @@ h1 em{background:linear-gradient(110deg,#c9a56b,#f2d8a9,#b98b50);background-size
 }
 
 
-/* Mobile category navigation: horizontally scrollable pills with full labels. */
-#filters.filters{display:flex;flex-wrap:nowrap;align-items:center;gap:9px;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none;padding:5px 2px 14px;}
-#filters.filters::-webkit-scrollbar{display:none;}
-#filters.filters .filter{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;flex-shrink:0;width:auto;min-width:max-content;max-width:none;white-space:nowrap;word-break:keep-all;overflow:visible;padding:11px 17px;line-height:1.2;}
-#filters.filters{scroll-snap-type:x proximity;scroll-padding-inline:8px;}
-#filters.filters .filter{scroll-snap-align:start;-webkit-tap-highlight-color:transparent;touch-action:pan-x;}
-#filters.filters .filter:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
-@media(max-width:760px){#filters.filters{gap:8px;margin-right:-2px;padding-bottom:15px;}#filters.filters .filter{font-size:13px;padding:12px 17px;}}
+/* Arrow-controlled category rail: no touch-scroll, stable one-button selection. */
+.filter-carousel{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:8px;margin:12px 0 18px;min-width:0;}
+.filter-viewport{min-width:0;overflow:hidden;position:relative;}
+#filters.filters{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:9px;width:max-content;max-width:none;overflow:visible;padding:5px 2px 12px;white-space:nowrap;transform:translateX(0);transition:transform .42s cubic-bezier(.22,.75,.25,1);will-change:transform;touch-action:pan-y;}
+#filters.filters .filter{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-width:max-content;max-width:none;white-space:nowrap;word-break:keep-all;overflow:visible;padding:11px 16px;line-height:1.2;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.filter-arrow{width:36px;height:36px;border:1px solid #d9c6ae;border-radius:50%;display:grid;place-items:center;background:#fffaf3;color:#6f202b;font:700 25px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px #2b170d12;transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease;z-index:2;}
+.filter-arrow:active{transform:scale(.92);background:#6f202b;color:#fff;}
+.filter-arrow:disabled{opacity:.28;cursor:default;box-shadow:none;}
+.filter-arrow:focus-visible,#filters .filter:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+@media(max-width:760px){.filter-carousel{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;margin:10px 0 17px;}.filter-arrow{width:32px;height:32px;font-size:23px;}#filters.filters{gap:8px;}#filters.filters .filter{font-size:13px;padding:12px 15px;}}
 </style></head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-label="Tat Döner özel menü karşılaması">
@@ -454,7 +456,11 @@ h1 em{background:linear-gradient(110deg,#c9a56b,#f2d8a9,#b98b50);background-size
 </div><div class="topline"></div>
 <header class="header"><div class="wrap headrow"><a class="brand" href="#top"><div class="brandmark"><img src="data:image/webp;base64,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" alt="Tat Döner logo"></div><div><div class="brandname">TAT DÖNER</div><div class="brandtag">LEZZETİN GELENEKSEL HALİ</div></div></a><div class="headright"><div class="openpill">● &nbsp; LEZZETLE HAZIRLANDI</div><button class="admin-open" onclick="openAdmin()">YÖNETİCİ</button><button class="cartbtn" onclick="openCart()">SEPETİM <span id="cartCount" aria-live="polite" aria-atomic="true">0</span></button></div></div></header>
 <section class="hero" id="top"><div class="wrap hero-inner"><div class="eyebrow">USTALIĞIN LEZZETLE BULUŞTUĞU YER</div><h1>Her lokmada<br><em>gerçek lezzet.</em></h1><p>Özenle hazırlanan döner çeşitleri, sıcacık ekmekler ve damakta iz bırakan klasikler. Tat Döner menüsünü keşfedin.</p><div class="hero-meta"><span><b>✦</b> Döner &amp; İskender</span><span><b>✦</b> Özenli sunum</span><span><b>✦</b> Taptaze lezzet</span></div></div></section>
-<main class="wrap"><div class="intro reveal"><div><div class="kicker">TAT DÖNER DİJİTAL MENÜ</div><h2>Lezzet dünyamıza hoş geldiniz.</h2></div><p>Canınız ne çektiyse, burada.</p></div><div class="tools reveal"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Menüde lezzet ara..." oninput="renderMenu()"></div></div><nav class="filters reveal" id="filters"></nav>
+<main class="wrap"><div class="intro reveal"><div><div class="kicker">TAT DÖNER DİJİTAL MENÜ</div><h2>Lezzet dünyamıza hoş geldiniz.</h2></div><p>Canınız ne çektiyse, burada.</p></div><div class="tools reveal"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Menüde lezzet ara..." oninput="renderMenu()"></div></div><div class="filter-carousel reveal" aria-label="Menü kategorileri">
+ <button class="filter-arrow filter-arrow-prev" type="button" aria-label="Önceki kategoriler" onclick="moveCategoryRail(-1)">‹</button>
+ <div class="filter-viewport" id="filterViewport"><nav class="filters" id="filters" aria-label="Kategoriler"></nav></div>
+ <button class="filter-arrow filter-arrow-next" type="button" aria-label="Sonraki kategoriler" onclick="moveCategoryRail(1)">›</button>
+</div>
 <section class="special-showcase reveal" aria-label="Özel menüler">
  <div class="special-copy"><span class="special-kicker"><i></i> TAT DÖNER SEÇKİSİ</span><h2>Özel <em>Menüler</em></h2><p>İskender keyfini ve özenle hazırlanan menü seçeneklerini keşfedin.</p><button type="button" class="special-cta" onclick="selectSpecialMenus()">ÖZEL MENÜLERİ KEŞFET <span>↗</span></button></div>
  <div class="special-art" aria-hidden="true"><div class="special-orbit orbit-one"></div><div class="special-orbit orbit-two"></div><div class="special-stamp">USTA<br>SEÇİMİ</div><div class="special-food"></div><span class="special-spark s1">✦</span><span class="special-spark s2">✧</span><span class="special-spark s3">✦</span></div>
@@ -534,38 +540,68 @@ function repairMenuData(){
 }
 const money=n=>'₺'+Number(n).toLocaleString('tr-TR');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let renderedFilterSignature='';
+let categoryRailOffset=0;
+function updateCategoryRail(){
+ const viewport=document.getElementById('filterViewport');
+ const track=document.getElementById('filters');
+ const prev=document.querySelector('.filter-arrow-prev');
+ const next=document.querySelector('.filter-arrow-next');
+ if(!viewport||!track)return;
+ const max=Math.max(0,track.scrollWidth-viewport.clientWidth);
+ categoryRailOffset=Math.max(0,Math.min(categoryRailOffset,max));
+ track.style.transform=`translate3d(${-categoryRailOffset}px,0,0)`;
+ if(prev)prev.disabled=categoryRailOffset<=1;
+ if(next)next.disabled=categoryRailOffset>=max-1;
+}
+function moveCategoryRail(direction){
+ const viewport=document.getElementById('filterViewport');
+ const track=document.getElementById('filters');
+ if(!viewport||!track)return;
+ const buttons=[...track.querySelectorAll('.filter')];
+ const current=categoryRailOffset;
+ const target=Math.max(0,Math.min(track.scrollWidth-viewport.clientWidth,current+direction*Math.max(120,viewport.clientWidth*.72)));
+ categoryRailOffset=target;
+ track.style.transform=`translate3d(${-target}px,0,0)`;
+ updateCategoryRail();
+}
+function selectMenuCategory(value){
+ if(typeof value!=='string')return;
+ const valid=['Tümü',...categories];
+ if(!valid.includes(value))return;
+ if(active===value)return;
+ active=value;
+ renderMenu();
+}
 function renderFilters(){
  const el=document.getElementById('filters');if(!el)return;
  const items=['Tümü',...categories];
  const signature=items.join('\u001f');
- // Rebuild only when the category list changes. On a normal tap, keep the
- // existing buttons in the DOM so mobile browsers cannot retarget a touch
- // while the clicked element is being replaced.
  if(signature!==renderedFilterSignature){
-  el.innerHTML=items.map(c=>`<button type="button" class="filter ${active===c?'active':''}" data-cat="${esc(c)}" aria-pressed="${active===c?'true':'false'}">${esc(c)}</button>`).join('');
+  el.replaceChildren();
+  items.forEach(category=>{
+   const button=document.createElement('button');
+   button.type='button';button.className='filter';button.dataset.cat=category;
+   button.textContent=category;
+   button.setAttribute('aria-pressed',active===category?'true':'false');
+   if(active===category)button.classList.add('active');
+   button.addEventListener('click',event=>{
+    event.preventDefault();event.stopPropagation();
+    selectMenuCategory(button.dataset.cat);
+   });
+   el.appendChild(button);
+  });
   renderedFilterSignature=signature;
  }else{
-  el.querySelectorAll('button[data-cat]').forEach(button=>{
+  el.querySelectorAll('button.filter').forEach(button=>{
    const selected=button.dataset.cat===active;
    button.classList.toggle('active',selected);
    button.setAttribute('aria-pressed',selected?'true':'false');
   });
  }
+ requestAnimationFrame(updateCategoryRail);
 }
 function renderMenu(){renderFilters();const q=document.getElementById('search').value.toLocaleLowerCase('tr-TR').trim();const filtered=products.filter(p=>(active==='Tümü'||p.cat===active)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('tr-TR').includes(q)));const groups=categories.filter(g=>filtered.some(p=>p.cat===g));let html='';groups.forEach(g=>{const list=filtered.filter(p=>p.cat===g);html+=`<section class="reveal" ${g.toLocaleLowerCase('tr-TR')==='özel menüler'?'id="special-menu-category"':''}><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length} LEZZET</small></div><div class="grid">`;list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.07}s"><div class="photo"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag)}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc)}</p><div class="itembottom"><button class="detail" onclick="showDetail('${esc(p.id)}')">Ürün detayları</button><button class="add" aria-label="Sepete ekle" onclick="add('${esc(p.id)}')">+</button></div></div></article>`});html+='</div></section>'});document.getElementById('menu').innerHTML=html;document.getElementById('empty').style.display=filtered.length?'none':'block';observeReveals()}
-let lastCategoryTap={value:null,time:0};
-document.getElementById('filters').addEventListener('click',e=>{
- const b=e.target.closest('button[data-cat]');
- if(!b||!e.currentTarget.contains(b))return;
- const now=Date.now(),value=b.dataset.cat;
- // Ignore duplicate synthetic clicks occasionally emitted by mobile browsers
- // for one physical tap; a different category remains immediately selectable.
- if(lastCategoryTap.value===value&&now-lastCategoryTap.time<350)return;
- lastCategoryTap={value,time:now};
- if(active===value)return;
- active=value;
- renderMenu();
-},{passive:true});
+window.addEventListener('resize',()=>requestAnimationFrame(updateCategoryRail),{passive:true});
 let cartLineSequence=1;
 function add(id){showDetail(id)}
 function addConfiguredToCart(id){
