@@ -430,7 +430,74 @@ h1 em{background:linear-gradient(110deg,#c9a56b,#f2d8a9,#b98b50);background-size
 .filter-arrow:disabled{opacity:.28;cursor:default;box-shadow:none;}
 .filter-arrow:focus-visible,#filters .filter:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 @media(max-width:760px){.filter-carousel{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;margin:10px 0 17px;}.filter-arrow{width:32px;height:32px;font-size:23px;}#filters.filters{gap:8px;}#filters.filters .filter{font-size:13px;padding:12px 15px;}}
-</style></head>
+</style>
+<style>
+
+
+/* ===== Typography refinement: food menu + admin readability ===== */
+:root{
+  --font-food-heading:'Barlow Condensed','Arial Narrow',sans-serif;
+  --font-food-body:'DM Sans',Arial,sans-serif;
+  --font-admin:'Manrope',Arial,sans-serif;
+}
+/* Food/menu area: appetizing, confident headings and readable descriptions. */
+body,.menu,.menu-section,.item,.modalbox{font-family:var(--font-food-body)}
+.hero h1,.intro h2,.section-title,.menu-section h3,.item h4,
+.modalbox h2,.modalbox h3,.modalbox .detail-name,
+.order-summary h3,.custom-group h4{
+  font-family:var(--font-food-heading);
+  font-weight:700;
+  letter-spacing:.1px;
+}
+.item h4{font-size:20px;line-height:1.2;letter-spacing:0}
+.item .desc{font-family:var(--font-food-body);font-size:14px;line-height:1.55;font-weight:400;color:#625550}
+.item .price{font-family:var(--font-food-heading);font-size:20px;font-weight:700;letter-spacing:0}
+.filter{font-family:var(--font-food-body);font-size:14px;font-weight:700}
+.hero p,.intro p,.note,.summary-note,.custom-help{font-size:14px;line-height:1.65}
+.modalbox p,.modalbox label,.custom-choice{font-size:14px;line-height:1.55}
+.custom-choice{font-size:14px}
+.custom-help,.custom-admin-note{font-size:13px;line-height:1.6}
+/* Admin area: consistent Manrope, larger labels, fields and action controls. */
+.admin-modal,.admin-shell,.admin-body,.admin-top,.admin-toast{
+  font-family:var(--font-admin);
+}
+.admin-top h2{font-family:var(--font-admin);font-size:27px;font-weight:800;letter-spacing:-.5px}
+.admin-top p,.admin-login p{font-size:14px;line-height:1.55}
+.admin-login h3{font-family:var(--font-admin);font-size:29px;font-weight:800}
+.admin-body{font-size:14px}
+.admin-card h3{font-family:var(--font-admin);font-size:21px;font-weight:800}
+.field label{font-family:var(--font-admin);font-size:12px;font-weight:800;letter-spacing:.35px}
+.admin-login input,.field input,.field select,.field textarea{font-family:var(--font-admin);font-size:15px;line-height:1.45;padding:13px 14px}
+.primary-btn,.secondary-btn,.danger-btn{font-family:var(--font-admin);font-size:13px;font-weight:800;letter-spacing:0;padding:12px 16px}
+.admin-tab{font-family:var(--font-admin);font-size:13px;font-weight:800;padding:10px 15px}
+.admin-product-info strong{font-family:var(--font-admin);font-size:14px;line-height:1.4}
+.admin-product-info small,.admin-category small,.category-main small{font-family:var(--font-admin);font-size:12px;line-height:1.4}
+.category-main strong{font-family:var(--font-admin);font-size:15px;font-weight:800}
+.admin-actions button,.category-actions button{font-family:var(--font-admin);font-size:12px;font-weight:800}
+.admin-hint,.admin-subtitle{font-family:var(--font-admin);font-size:13px;line-height:1.6}
+.admin-error,.admin-logout{font-family:var(--font-admin);font-size:12px}
+.admin-toast{font-size:14px;line-height:1.45}
+@media(max-width:760px){
+  .item h4{font-size:19px}
+  .item .price{font-size:19px}
+  .item .desc{font-size:13px;line-height:1.55;min-height:0}
+  .filter{font-size:13px}
+  .admin-top h2{font-size:24px}
+  .admin-body{font-size:14px}
+  .field label{font-size:12px}
+  .admin-product-info strong{font-size:14px}
+  .admin-product-info small,.admin-hint,.admin-subtitle{font-size:12px}
+}
+@media(max-width:420px){
+  .item h4{font-size:18px}
+  .item .desc{font-size:13px}
+  .item .price{font-size:18px}
+  .admin-tab{font-size:12px;padding:9px 11px}
+  .admin-actions button,.category-actions button{font-size:12px;padding:8px 9px}
+}
+
+</style>
+</head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-label="Tat Döner özel menü karşılaması">
  <div class="welcome-fire" aria-hidden="true">🔥</div>
