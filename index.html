@@ -430,6 +430,39 @@ h1 em{background:linear-gradient(110deg,#c9a56b,#f2d8a9,#b98b50);background-size
 .filter-arrow:disabled{opacity:.28;cursor:default;box-shadow:none;}
 .filter-arrow:focus-visible,#filters .filter:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 @media(max-width:760px){.filter-carousel{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;margin:10px 0 17px;}.filter-arrow{width:32px;height:32px;font-size:23px;}#filters.filters{gap:8px;}#filters.filters .filter{font-size:13px;padding:12px 15px;}}
+
+/* Kullanılabilirlik düzenlemeleri: mevcut Tat Döner kimliği korunur. */
+.instagram-top{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:12px;font-weight:800;background:linear-gradient(115deg,#feda75 0%,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5 100%);box-shadow:0 4px 14px #d6297633;white-space:nowrap}
+.instagram-top:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.instagram-glyph{font-size:19px;line-height:1}
+.hero-compact{min-height:0}
+.hero-compact .hero-inner{padding:32px 0 30px}
+.hero-compact .eyebrow{font-size:10px}
+.hero-compact h1{font-size:clamp(34px,5vw,52px);line-height:1;margin:10px 0 8px}
+.hero-compact .hero p{font-size:12px;line-height:1.55}
+.hero-compact .hero-meta{margin-top:13px;gap:14px}
+.feature{padding:10px 14px!important;margin:8px 0 18px!important;border-radius:12px!important}
+.featureicon{width:32px!important;height:32px!important;font-size:16px!important}
+.feature strong{font-size:13px!important}
+.feature small{font-size:10px!important}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 20px}
+.category-tile{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:12px 15px;border:1px solid #493137;border-radius:12px;background:linear-gradient(135deg,#321c21,#241519);color:#fff;text-align:left;font:700 14px var(--display);letter-spacing:.3px;box-shadow:0 4px 12px #28131612}
+.category-tile:after{content:"›";font:700 22px var(--display);color:var(--gold)}
+.category-tile:hover,.category-tile:focus-visible{background:#4a202a;border-color:var(--gold)}
+.category-tile small{font:500 10px var(--font-ui);color:#d7c4b5}
+.menu-category{scroll-margin-top:92px;margin:25px 0 30px}
+.menu-category .sectionhead{margin-top:0}
+.menu-category-empty{padding:14px 16px;border:1px dashed #d9c9bb;border-radius:12px;color:#8b7b70;background:#fffaf4;font-size:12px}
+.item-content-hint{font-size:11px;color:#81716d;margin-top:7px}
+@media(max-width:600px){
+ .hero-compact .hero-inner{padding:25px 0 22px}
+ .hero-compact h1{font-size:36px}
+ .hero-compact .hero-meta{font-size:9px;gap:8px}
+ .instagram-top{padding:9px 10px;font-size:10px;gap:5px}
+ .category-grid{gap:8px}
+ .category-tile{min-height:48px;padding:10px 11px;font-size:13px}
+}
+
 </style>
 <style>
 
@@ -882,36 +915,10 @@ a.cbbig:hover{color:#d9b57d}
 
 </head>
 <body>
-<div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-label="Tat Döner özel menü karşılaması">
- <div class="welcome-fire" aria-hidden="true"></div>
- <div class="welcome-content" id="welcomeContent">
-  <div class="welcome-overline"><span class="welcome-live"></span> TAT DÖNER SUNAR</div>
-  <h1 class="welcome-title">USTANIN<br><em>ÖZEL İSKENDER MENÜSÜ</em></h1>
-  <p class="welcome-sub">Doyumsuz bir lezzet, eksiksiz bir sofra.</p>
-  <div class="welcome-feast" id="welcomeFeast">
-   <div class="feast-glow"></div>
-   <div class="feast-main-photo"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85" alt="İskender sunumu"></div>
-   <div class="feast-side feast-salad"><span>🥗</span><b>Mevsim Salata</b></div>
-   <div class="feast-side feast-cola"><span>🥤</span><b>Soğuk Kola</b></div>
-   <div class="feast-side feast-water"><span>💧</span><b>Su</b></div>
-   <div class="feast-side feast-fries"><span>🍟</span><b>Çıtır Patates</b></div>
-   <div class="feast-label">TAM MENÜ<br><small>USTA SEÇİMİ</small></div>
-  </div>
-  <div class="feast-includes"><span>✦ Et İskender</span><span>✦ Salata</span><span>✦ Kola</span><span>✦ Su</span><span>✦ Patates Kızartması</span></div>
-  <button class="welcome-enter" id="welcomeEnter" type="button" onclick="enterMenu()">MENÜYÜ İNCELE <b>↗</b></button>
-  <button class="welcome-skip" type="button" onclick="skipWelcome()">Animasyonu geç</button>
- </div>
- <div class="pixel-layer" id="pixelLayer" aria-hidden="true"></div>
- <div class="welcome-transition-copy" id="welcomeTransitionCopy">ÖZEL MENÜLERİMİZ</div>
-</div><div class="topline"></div>
-<header class="header"><div class="wrap headrow"><a class="brand" href="#top"><div class="brandmark"><img src="data:image/webp;base64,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" alt="Tat Döner logo"></div><div><div class="brandname">TAT DÖNER</div><div class="brandtag">LEZZETİN GELENEKSEL HALİ</div></div></a><div class="headright"><div class="openpill">● &nbsp; LEZZETLE HAZIRLANDI</div><button class="admin-open" onclick="openAdmin()">YÖNETİCİ</button></div></div></header>
-<section class="hero" id="top"><div class="wrap hero-inner"><div class="eyebrow">USTALIĞIN LEZZETLE BULUŞTUĞU YER</div><h1>Her lokmada<br><em>gerçek lezzet.</em></h1><p>Özenle hazırlanan döner çeşitleri, sıcacık ekmekler ve damakta iz bırakan klasikler. Tat Döner menüsünü keşfedin.</p><div class="hero-meta"><span><b>✦</b> Döner &amp; İskender</span><span><b>✦</b> Özenli sunum</span><span><b>✦</b> Taptaze lezzet</span></div></div></section>
-<main class="wrap"><div class="intro reveal"><div><div class="kicker">TAT DÖNER DİJİTAL MENÜ</div><h2>Lezzet dünyamıza hoş geldiniz.</h2></div><p>Canınız ne çektiyse, burada.</p></div><div class="tools reveal"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="Menüde lezzet ara..." oninput="renderMenu()"></div></div><div class="filter-carousel reveal" aria-label="Menü kategorileri">
- <button class="filter-arrow filter-arrow-prev" type="button" aria-label="Önceki kategoriler" onclick="moveCategoryRail(-1)">‹</button>
- <div class="filter-viewport" id="filterViewport"><nav class="filters" id="filters" aria-label="Kategoriler"></nav></div>
- <button class="filter-arrow filter-arrow-next" type="button" aria-label="Sonraki kategoriler" onclick="moveCategoryRail(1)">›</button>
-</div>
-<section class="special-showcase reveal" aria-label="Özel menüler">
+<div class="topline"></div>
+<header class="header"><div class="wrap headrow"><a class="brand" href="#top"><div class="brandmark"><img src="data:image/webp;base64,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" alt="Tat Döner logo"></div><div><div class="brandname">TAT DÖNER</div><div class="brandtag">LEZZETİN GELENEKSEL HALİ</div></div></a><div class="headright"><a class="instagram-top" href="https://www.instagram.com/tatiskender/" target="_blank" rel="noopener" aria-label="Tat Döner Instagram hesabı"><span class="instagram-glyph">◎</span><span>Instagram</span></a><button class="admin-open" onclick="openAdmin()">YÖNETİCİ</button></div></div></header>
+<section class="hero hero-compact" id="top"><div class="wrap hero-inner"><div class="eyebrow">USTALIĞIN LEZZETLE BULUŞTUĞU YER</div><h1>Her lokmada<br><em>gerçek lezzet.</em></h1><p>Özenle hazırlanan döner çeşitleri, sıcacık ekmekler ve damakta iz bırakan klasikler. Tat Döner menüsünü keşfedin.</p><div class="hero-meta"><span><b>✦</b> Döner &amp; İskender</span><span><b>✦</b> Özenli sunum</span><span><b>✦</b> Taptaze lezzet</span></div></div></section>
+<main class="wrap"><div class="intro reveal"><div><div class="kicker">TAT DÖNER DİJİTAL MENÜ</div><h2>Lezzet dünyamıza hoş geldiniz.</h2></div><p>Canınız ne çektiyse, burada.</p></div><nav class="category-grid reveal" id="categoryGrid" aria-label="Menü kategorileri"></nav><section class="special-showcase reveal" aria-label="Özel menüler">
  <div class="special-copy"><span class="special-kicker"><i></i> TAT DÖNER SEÇKİSİ</span><h2>Özel <em>Menüler</em></h2><p>İskender keyfini ve özenle hazırlanan menü seçeneklerini keşfedin.</p><button type="button" class="special-cta" onclick="selectSpecialMenus()">ÖZEL MENÜLERİ KEŞFET <span>↗</span></button></div>
  <div class="special-art" aria-hidden="true"><div class="special-orbit orbit-one"></div><div class="special-orbit orbit-two"></div><div class="special-stamp">USTA<br>SEÇİMİ</div><div class="special-food"></div><span class="special-spark s1">✦</span><span class="special-spark s2">✧</span><span class="special-spark s3">✦</span></div>
  <div class="special-bottom"><span>✦ ÖZENLE HAZIRLANAN LEZZETLER</span><span>ÖZEL MENÜLER</span></div>
@@ -950,7 +957,7 @@ a.cbbig:hover{color:#d9b57d}
 <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-label="Yönetici paneli" onclick="if(event.target===this)closeAdmin()"><section class="admin-shell"><div class="admin-top"><div><h2>Tat Döner · Yönetim</h2><p>Menü, ürün ve kategori yönetimi</p></div><div style="display:flex;gap:8px;align-items:center"><button class="admin-logout" id="logoutBtn" style="display:none" onclick="logoutAdmin()">ÇIKIŞ</button><button class="close" onclick="closeAdmin()">×</button></div></div><div class="admin-body" id="adminBody"></div></section></div><div class="admin-toast" id="adminToast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const defaultCategories=['Özel Menüler','Et Döner','Tavuk Döner','İskender','Dürümler','Yan Ürünler','İçecekler'];
+const defaultCategories=['Et Servis','Tavuk Servis','Et Döner','Tavuk Döner','İçecekler','Salatalar'];
 const defaultProducts=[
 {id:1,name:'Porsiyon Et Döner',cat:'Et Döner',price:390,desc:'İnce dilimlenmiş et döner, yanında taze garnitür ile.',tag:'USTANIN ÖNERİSİ',img:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=85'},
 {id:2,name:'Pilav Üstü Et Döner',cat:'Et Döner',price:410,desc:'Sıcak tereyağlı pilav üzerinde lezzetli et döner.',tag:'ÇOK SEVİLEN',img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85'},
@@ -1060,44 +1067,33 @@ function centerActiveFilter(){
  categoryRailOffset=Math.max(0,b.offsetLeft-(v.clientWidth-b.offsetWidth)/2);
  updateCategoryRail();
 }
-function renderFilters(){
- const el=document.getElementById('filters');if(!el)return;
- // Tek bir event handler kullan: butonların eski closure'ları veya kategori metni
- // üzerinden yanlış eşleşme ihtimalini ortadan kaldır.
- if(!el.dataset.categoryClickBound){
-  el.addEventListener('click',event=>{
-   const button=event.target.closest('button[data-category-index]');
-   if(!button||!el.contains(button))return;
-   event.preventDefault();
-   event.stopPropagation();
-   selectMenuCategory(button.dataset.categoryIndex);
-  });
-  el.dataset.categoryClickBound='1';
- }
- const items=['Tümü',...categories];
- const signature=items.join('\u001f');
- if(signature!==renderedFilterSignature){
-  el.replaceChildren();
-  items.forEach((category,index)=>{
-   const button=document.createElement('button');
-   button.type='button';
-   button.className='filter';
-   button.dataset.categoryIndex=String(index);
-   button.textContent=category;
-   if(String(category).toLocaleLowerCase('tr-TR')==='özel menüler'){button.classList.add('filter-special');button.insertAdjacentHTML('beforeend','<span class="sparkle-ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>');}
-   el.appendChild(button);
-  });
-  renderedFilterSignature=signature;
- }
- el.querySelectorAll('button[data-category-index]').forEach(button=>{
-  const selected=Number(button.dataset.categoryIndex)===(active==='Tümü'?0:categories.findIndex(c=>c===active)+1);
-  button.classList.toggle('active',selected);
-  button.setAttribute('aria-pressed',selected?'true':'false');
- });
- requestAnimationFrame(updateCategoryRail);
+function orderedMenuCategories(){
+ const priority=['Et Servis','Tavuk Servis','Et Döner','Tavuk Döner','İçecekler','Salatalar'];
+ const extras=categories.filter(c=>!priority.some(x=>x.toLocaleLowerCase('tr-TR')===c.toLocaleLowerCase('tr-TR')));
+ return [...priority,...extras];
 }
-function renderMenu(){renderFilters();const q=document.getElementById('search').value.toLocaleLowerCase('tr-TR').trim();const filtered=products.filter(p=>(active==='Tümü'||p.cat===active)&&(!q||(p.name+' '+p.desc+' '+p.cat).toLocaleLowerCase('tr-TR').includes(q)));const groups=[...categories,...new Set(filtered.map(p=>p.cat).filter(c=>c&&!categories.includes(c)))].filter(g=>filtered.some(p=>p.cat===g));let html='';groups.forEach(g=>{const list=filtered.filter(p=>p.cat===g);html+=`<section class="reveal" ${g.toLocaleLowerCase('tr-TR')==='özel menüler'?'id="special-menu-category"':''}><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length} LEZZET</small></div><div class="grid">`;list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.07}s"><div class="photo"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag)}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc)}</p><div class="itembottom"><button class="detail" onclick="showDetail('${esc(p.id)}')">Ürün detayları</button><button class="add" aria-label="Ürün detaylarını aç" onclick="add('${esc(p.id)}')">+</button></div></div></article>`});html+='</div></section>'});document.getElementById('menu').innerHTML=html;{const em=document.getElementById('empty');em.textContent=q?'Aradığınız lezzet bulunamadı. Başka bir kelime deneyin.':'Bu kategoride henüz ürün yok.';em.style.display=filtered.length?'none':'block';}observeReveals()}
-window.addEventListener('resize',()=>requestAnimationFrame(updateCategoryRail),{passive:true});
+function renderMenu(){
+ const nav=document.getElementById('categoryGrid'),menu=document.getElementById('menu');
+ const ordered=orderedMenuCategories();
+ if(nav){
+  nav.innerHTML=ordered.map(c=>`<button type="button" class="category-tile" data-jump-category="${esc(c)}"><span>${esc(c)}</span><small>${products.filter(p=>p.cat===c).length||'Yeni'}</small></button>`).join('');
+  if(!nav.dataset.bound){nav.addEventListener('click',e=>{const b=e.target.closest('[data-jump-category]');if(!b)return;const target=[...document.querySelectorAll('.menu-category')].find(x=>x.dataset.category===b.dataset.jumpCategory);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});});nav.dataset.bound='1';}
+ }
+ let html='';
+ ordered.forEach(g=>{
+  const list=products.filter(p=>p.cat===g);
+  html+=`<section class="menu-category reveal" data-category="${esc(g)}"><div class="sectionhead"><h3>${esc(g)}</h3><small>${list.length?list.length+' ÜRÜN':'YAKINDA'}</small></div>`;
+  if(!list.length){html+=`<div class="menu-category-empty">${['Salatalar','Özel Menüler','Tatlılar'].includes(g)?'Çok yakında sizlerle.':'Bu kategoride ürünlerimiz yakında eklenecek.'}</div>`;}
+  else{
+   html+='<div class="grid">';
+   list.forEach((p,i)=>{html+=`<article class="item" style="animation-delay:${Math.min(i,5)*.04}s"><div class="photo"><img loading="lazy" src="${esc(p.img||'')}" alt="${esc(p.name)}" onerror="this.style.display='none'"><span class="tag" style="${p.tag?'':'display:none'}">${esc(p.tag||'')}</span></div><div class="itembody"><div class="itemtop"><h4>${esc(p.name)}</h4><div class="price">${money(p.price)}</div></div><p class="desc">${esc(p.desc||'')}</p><div class="itembottom"><span class="item-content-hint">${esc(p.gramaj||'')}</span><button class="add" aria-label="${esc(p.name)} ürün içeriğini göster" onclick="add('${esc(p.id)}')">+</button></div></div></article>`;});
+   html+='</div>';
+  }
+  html+='</section>';
+ });
+ menu.innerHTML=html;
+ observeReveals();
+}
 let cartLineSequence=1;
 function add(id){showDetail(id)}
 function showDetail(id){
@@ -1107,7 +1103,7 @@ function showDetail(id){
  const portionHTML=portions.length?`<div class="custom-group"><h4>Porsiyon seçenekleri</h4>${portions.map(o=>`<div class="infrow"><span>${esc(o.name)}</span><b>${money(base+(Number(o.price)||0))}</b></div>`).join('')}</div>`:'';
  const extrasHTML=extras.length?`<div class="custom-group"><h4>Ekstralar</h4>${extras.map(o=>`<div class="infrow"><span>${esc(o.name)}</span><b>${Number(o.price)>0?'+'+money(o.price):'Ücretsiz'}</b></div>`).join('')}</div>`:'';
  const allergenHTML=`<div class="custom-group"><h4>Alerjen bilgisi</h4>${allergens.length?`<div class="allergen-list">${allergens.map(a=>`<span class="allergen-view">${esc(a)}</span>`).join('')}</div>`:`<p class="custom-help">Bu ürün için alerjen bilgisi henüz eklenmedi. Lütfen servis ekibimize danışın.</p>`}</div>`;
- document.getElementById('modalBox').innerHTML=`<img src="${esc(p.img)}" alt="${esc(p.name)}"><div class="modalcontent"><div class="kicker">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="mprice">${money(base)}</div>${p.desc?`<p>${esc(p.desc)}</p>`:''}${portionHTML}${extrasHTML}${allergenHTML}<p class="modal-note">İçerik ve alerjen bilgileri hakkında emin olmadığınız bir konu varsa servis ekibimize danışın.</p><div class="modalrow" style="justify-content:flex-end"><div class="modalactions"><button class="modalclose" type="button" onclick="closeModal()">Kapat</button></div></div></div>`;
+ document.getElementById('modalBox').innerHTML=`<img src="${esc(p.img)}" alt="${esc(p.name)}"><div class="modalcontent"><div class="kicker">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="mprice">${money(base)}</div>${p.gramaj?`<div class="custom-group"><h4>Gramaj</h4><p>${esc(p.gramaj)}</p></div>`:''}${p.content?`<div class="custom-group"><h4>Ürün içeriği</h4><p>${esc(p.content)}</p></div>`:(p.desc?`<div class="custom-group"><h4>Ürün içeriği</h4><p>${esc(p.desc)}</p></div>`:'')}${portionHTML}${extrasHTML}${allergenHTML}<p class="modal-note">İçerik ve alerjen bilgileri hakkında emin olmadığınız bir konu varsa servis ekibimize danışın.</p><div class="modalrow" style="justify-content:flex-end"><div class="modalactions"><button class="modalclose" type="button" onclick="closeModal()">Kapat</button></div></div></div>`;
  document.getElementById('modal').classList.add('show');
 }
 function closeModal(){document.getElementById('modal').classList.remove('show')}
@@ -1128,7 +1124,7 @@ function allergenChipsHTML(sel){const have=new Set(Array.isArray(sel)?sel:[]);re
 function productAdminHTML(){
  const p=editingId!==null?products.find(x=>String(x.id)===String(editingId)):null;
  const options=categories.map(c=>`<option value="${esc(c)}" ${p?.cat===c?'selected':''}>${esc(c)}</option>`).join('');
- return `<div class="admin-grid"><div class="admin-card"><h3>${p?'Ürünü düzenle':'Yeni ürün ekle'}</h3>${categories.length?`<form id="productForm" onkeydown="if(event.key==='Enter' && event.target.tagName!=='TEXTAREA'){event.preventDefault();saveProduct();}"><div class="field"><label>Ürün adı</label><input id="pName" required maxlength="70" placeholder="Örn. Et Döner Dürüm" value="${esc(p?.name||'')}"></div><div class="field"><label>Kategori</label><select id="pCat" required>${options}</select></div><div class="field-row"><div class="field"><label>Fiyat (₺)</label><input id="pPrice" type="number" min="0" step="0.01" required value="${p?.price??''}" placeholder="250"></div><div class="field"><label>Etiket (isteğe bağlı)</label><input id="pTag" maxlength="30" value="${esc(p?.tag||'')}" placeholder="Çok sevilen"></div></div><div class="field"><label>Açıklama</label><textarea id="pDesc" maxlength="220" placeholder="Ürünün kısa açıklaması...">${esc(p?.desc||'')}</textarea></div><div class="custom-admin-note"><b>Porsiyon ve ekstra bilgileri</b><br>Her satıra bir seçenek yaz. Biçim: <b>Seçenek adı|ek ücret</b><br>Örnek: Normal|0 veya 1.5 Porsiyon|60. Girdiğin seçenekler, müşteri ürünün "+" simgesine dokunduğunda gösterilir. Porsiyon satırındaki ücret ana fiyata eklenir ve müşteri toplam fiyatı görür. Boş bıraktığın bölüm görünmez.</div><div class="field"><label>Porsiyon seçenekleri (isteğe bağlı)</label><textarea id="pPortions" rows="4" placeholder="Normal|0&#10;1.5 Porsiyon|60&#10;Duble|110">${esc((p?.portions||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div><div class="field"><label>Ekstra seçenekleri (isteğe bağlı)</label><textarea id="pExtras" rows="4" placeholder="Ekstra kaşar|25&#10;Ekstra sos|10">${esc((p?.extras||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div>${allergenChipsHTML(p?.allergens)}<div class="field"><label>Ürün fotoğrafı (bilgisayardan seç)</label><input id="pImageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="admin-hint">JPG, PNG veya WEBP · En fazla 5 MB</small></div><div class="field"><label>Alternatif fotoğraf URL (isteğe bağlı)</label><input id="pImg" type="url" value="${esc(p?.img||'')}" placeholder="https://..."></div><button class="primary-btn" type="button" onclick="saveProduct()">${p?'DEĞİŞİKLİKLERİ KAYDET':'ÜRÜNÜ MENÜYE EKLE'}</button>${p?'<button class="secondary-btn" type="button" data-action="cancel-edit" style="margin-left:6px">VAZGEÇ</button>':''}</form>`:'<p class="admin-hint">Önce “Kategori yönetimi” sekmesinden en az bir kategori oluşturmalısın.</p>'}<p class="admin-hint">Ürünler Supabase veritabanına, fotoğraflar product-images depolama alanına kaydedilir.</p></div><div class="admin-card"><h3>Menüdeki ürünler <span style="font:600 12px 'DM Sans';color:#8a7e71">(${products.length})</span></h3><div class="product-list">${products.map(p=>`<div class="admin-product"><img src="${esc(p.img)}" alt="" onerror="this.style.visibility='hidden'"><div class="admin-product-info"><strong>${esc(p.name)}</strong><small>${esc(p.cat)} · ${money(p.price)}</small></div><div class="admin-actions"><button type="button" class="edit-btn" data-action="edit-product" data-id="${esc(p.id)}">Düzenle</button><button type="button" class="delete-btn" data-action="delete-product" data-id="${esc(p.id)}">Sil</button></div></div>`).join('')||'<p class="admin-hint">Henüz ürün yok. İlk ürününü ekle.</p>'}</div></div></div>`;
+ return `<div class="admin-grid"><div class="admin-card"><h3>${p?'Ürünü düzenle':'Yeni ürün ekle'}</h3>${categories.length?`<form id="productForm" onkeydown="if(event.key==='Enter' && event.target.tagName!=='TEXTAREA'){event.preventDefault();saveProduct();}"><div class="field"><label>Ürün adı</label><input id="pName" required maxlength="70" placeholder="Örn. Et Döner Dürüm" value="${esc(p?.name||'')}"></div><div class="field"><label>Kategori</label><select id="pCat" required>${options}</select></div><div class="field-row"><div class="field"><label>Fiyat (₺)</label><input id="pPrice" type="number" min="0" step="0.01" required value="${p?.price??''}" placeholder="250"></div><div class="field"><label>Etiket (isteğe bağlı)</label><input id="pTag" maxlength="30" value="${esc(p?.tag||'')}" placeholder="Çok sevilen"></div></div><div class="field"><label>Açıklama</label><textarea id="pDesc" maxlength="220" placeholder="Ürünün kısa açıklaması...">${esc(p?.desc||'')}</textarea></div><div class="field"><label>Ürün içeriği</label><textarea id="pContent" maxlength="600" placeholder="Örn. Soğan, sumak, maydanoz, domates...">${esc(p?.content||'')}</textarea></div><div class="field"><label>Gramaj</label><input id="pGramaj" maxlength="80" value="${esc(p?.gramaj||'')}" placeholder="Örn. 140 gram"></div><div class="custom-admin-note"><b>Porsiyon ve ekstra bilgileri</b><br>Her satıra bir seçenek yaz. Biçim: <b>Seçenek adı|ek ücret</b><br>Örnek: Normal|0 veya 1.5 Porsiyon|60. Girdiğin seçenekler, müşteri ürünün "+" simgesine dokunduğunda gösterilir. Porsiyon satırındaki ücret ana fiyata eklenir ve müşteri toplam fiyatı görür. Boş bıraktığın bölüm görünmez.</div><div class="field"><label>Porsiyon seçenekleri (isteğe bağlı)</label><textarea id="pPortions" rows="4" placeholder="Normal|0&#10;1.5 Porsiyon|60&#10;Duble|110">${esc((p?.portions||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div><div class="field"><label>Ekstra seçenekleri (isteğe bağlı)</label><textarea id="pExtras" rows="4" placeholder="Ekstra kaşar|25&#10;Ekstra sos|10">${esc((p?.extras||[]).map(o=>o.name+'|'+o.price).join('\n'))}</textarea></div>${allergenChipsHTML(p?.allergens)}<div class="field"><label>Ürün fotoğrafı (bilgisayardan seç)</label><input id="pImageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="admin-hint">JPG, PNG veya WEBP · En fazla 5 MB</small></div><div class="field"><label>Alternatif fotoğraf URL (isteğe bağlı)</label><input id="pImg" type="url" value="${esc(p?.img||'')}" placeholder="https://..."></div><button class="primary-btn" type="button" onclick="saveProduct()">${p?'DEĞİŞİKLİKLERİ KAYDET':'ÜRÜNÜ MENÜYE EKLE'}</button>${p?'<button class="secondary-btn" type="button" data-action="cancel-edit" style="margin-left:6px">VAZGEÇ</button>':''}</form>`:'<p class="admin-hint">Önce “Kategori yönetimi” sekmesinden en az bir kategori oluşturmalısın.</p>'}<p class="admin-hint">Ürünler Supabase veritabanına, fotoğraflar product-images depolama alanına kaydedilir.</p></div><div class="admin-card"><h3>Menüdeki ürünler <span style="font:600 12px 'DM Sans';color:#8a7e71">(${products.length})</span></h3><div class="product-list">${products.map(p=>`<div class="admin-product"><img src="${esc(p.img)}" alt="" onerror="this.style.visibility='hidden'"><div class="admin-product-info"><strong>${esc(p.name)}</strong><small>${esc(p.cat)} · ${money(p.price)}</small></div><div class="admin-actions"><button type="button" class="edit-btn" data-action="edit-product" data-id="${esc(p.id)}">Düzenle</button><button type="button" class="delete-btn" data-action="delete-product" data-id="${esc(p.id)}">Sil</button></div></div>`).join('')||'<p class="admin-hint">Henüz ürün yok. İlk ürününü ekle.</p>'}</div></div></div>`;
 }
 function categoryAdminHTML(){
  const rows=categories.map((c,i)=>{
@@ -1154,6 +1150,8 @@ function saveProduct(){
  const priceText=(document.getElementById('pPrice')?.value||'').trim();
  const price=Number(priceText);
  const desc=(document.getElementById('pDesc')?.value||'').trim();
+ const content=(document.getElementById('pContent')?.value||'').trim();
+ const gramaj=(document.getElementById('pGramaj')?.value||'').trim();
  const tag=(document.getElementById('pTag')?.value||'').trim();
  const img=(document.getElementById('pImg')?.value||'').trim();
  const parseOptions=(value,label)=>{const rows=String(value||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const out=[];if(rows.length>20){toast(label+' alanına en fazla 20 seçenek ekleyebilirsin.');return null;}for(let i=0;i<rows.length;i++){const parts=rows[i].split('|');const optionName=(parts[0]||'').trim();const rawPrice=(parts[1]??'0').trim().replace(/\s/g,'').replace(',','.');const optionPrice=Number(rawPrice);if(parts.length>2||!optionName||optionName.length>50||rawPrice===''||!Number.isFinite(optionPrice)||optionPrice<0||optionPrice>1000000){toast(label+' alanında '+(i+1)+'. satırı kontrol et. Biçim: Seçenek adı|ek ücret (ör. Ekstra kaşar|25).');return null;}if(out.some(o=>o.name.toLocaleLowerCase('tr-TR')===optionName.toLocaleLowerCase('tr-TR'))){toast(label+' alanında aynı seçenek birden fazla yazılmış.');return null;}out.push({name:optionName,price:Math.round(optionPrice*100)/100});}return out;};
@@ -1172,10 +1170,10 @@ function saveProduct(){
  if(wasEditing){
    const product=products.find(x=>String(x.id)===String(editingId));
    if(!product){editingId=null;toast('Düzenlenecek ürün bulunamadı. Lütfen yeniden seç.');renderAdmin();return false;}
-   Object.assign(product,{name,cat,price,desc,tag,img:image,portions,extras});
+   Object.assign(product,{name,cat,price,desc,content,gramaj,tag,img:image,portions,extras});
  }else{
    const nextId=Math.max(Date.now(),...products.map(x=>Number(x.id)||0))+1;
-   products.push({id:nextId,name,cat,price,desc,tag,img:image,portions,extras});
+   products.push({id:nextId,name,cat,price,desc,content,gramaj,tag,img:image,portions,extras});
  }
  if(!saveData()){
    products=before;
@@ -1278,57 +1276,6 @@ function selectSpecialMenus(){
  active=name;const search=document.getElementById('search');if(search)search.value='';renderMenu();
  const target=document.getElementById('menu');if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
-let welcomeTransitionRunning=false;
-function enterMenu(){
- const screen=document.getElementById('welcomeScreen');
- if(!screen||welcomeTransitionRunning)return;
- welcomeTransitionRunning=true;
- const button=document.getElementById('welcomeEnter');
- if(button){button.disabled=true;button.innerHTML='LEZZETLER KEŞFEDİLİYOR <b>✦</b>';}
- screen.classList.add('is-collapsing');
- try{sessionStorage.setItem('tat_welcome_seen','1')}catch(e){}
- const layer=document.getElementById('pixelLayer');
- const feast=document.getElementById('welcomeFeast');
- const target=document.querySelector('.special-showcase')||document.getElementById('filters');
- if(layer&&feast&&target&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   const a=feast.getBoundingClientRect(),b=target.getBoundingClientRect();
-   const cols=20,rows=10;
-   const colors=['#f3d6a0','#d7aa68','#fff0cf','#a94a3c','#6c202b','#f7e6c9'];
-   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-     if(Math.random()>.86)continue;
-     const p=document.createElement('i');p.className='pixel';
-     const px=a.left+(x+.5)*a.width/cols,py=a.top+(y+.5)*a.height/rows;
-     const tx=b.left+b.width*(.18+Math.random()*.64),ty=b.top+b.height*(.2+Math.random()*.6);
-     const midx=(tx-px)*.42+(Math.random()-.5)*180,midy=(ty-py)*.38-70+(Math.random()-.5)*150;
-     p.style.setProperty('--x',px+'px');p.style.setProperty('--y',py+'px');
-     p.style.setProperty('--dx1',midx*.45+'px');p.style.setProperty('--dy1',midy*.45+'px');
-     p.style.setProperty('--dx2',midx+'px');p.style.setProperty('--dy2',midy+'px');
-     p.style.setProperty('--dx',(tx-px)+'px');p.style.setProperty('--dy',(ty-py)+'px');
-     p.style.setProperty('--delay',(Math.random()*.35)+'s');
-     p.style.setProperty('--pixel-color',colors[Math.floor(Math.random()*colors.length)]);
-     layer.appendChild(p);
-   }
- }
- setTimeout(()=>{
-   screen.remove();
-   const special=categories.find(c=>c.toLocaleLowerCase('tr-TR')==='özel menüler');
-   if(special){active=special;const search=document.getElementById('search');if(search)search.value='';renderMenu();}
-   const filter=[...document.querySelectorAll('.filter')].find(el=>el.textContent.trim().toLocaleLowerCase('tr-TR')==='özel menüler');
-   const showcase=document.querySelector('.special-showcase');
-   if(filter){filter.classList.add('special-arrive');filter.setAttribute('aria-label','Özel Menüler — öne çıkan kategori');}
-   if(showcase){showcase.classList.add('special-arrival');}
-   const destination=filter||showcase||document.getElementById('menu');
-   if(destination)destination.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
-   welcomeTransitionRunning=false;
- },5000);
-}
-function skipWelcome(){
- const screen=document.getElementById('welcomeScreen');if(!screen)return;
- try{sessionStorage.setItem('tat_welcome_seen','1')}catch(e){}
- screen.remove();
-}
-(function showWelcome(){const screen=document.getElementById('welcomeScreen');if(!screen)return;let seen=false;try{seen=sessionStorage.getItem('tat_welcome_seen')==='1'}catch(e){}if(seen){screen.remove();return;}if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){screen.classList.add('reduced');const enter=screen.querySelector('.welcome-enter');if(enter)enter.textContent='MENÜYÜ İNCELE';}})();
-
 /* ===== SUPABASE LIVE ADMIN INTEGRATION =====
    Add the project's Project URL and anon/publishable key below.
    Never place a service_role/secret key in this public HTML file.
@@ -1366,7 +1313,13 @@ async function loadRemoteMenu(){
   ]);
   if(catRes.error) throw catRes.error;
   if(productRes.error) throw productRes.error;
-  if(catRes.data?.length) categories = catRes.data.map(x=>x.name).filter(Boolean);
+  if(catRes.data?.length) {
+    const fixed=['Et Servis','Tavuk Servis','Et Döner','Tavuk Döner','İçecekler','Salatalar'];
+    const remoteNames=catRes.data.map(x=>x.name).filter(Boolean);
+    categories=[...fixed,...remoteNames.filter(n=>!fixed.some(f=>f.toLocaleLowerCase('tr-TR')===n.toLocaleLowerCase('tr-TR')))];
+  } else {
+    categories=['Et Servis','Tavuk Servis','Et Döner','Tavuk Döner','İçecekler','Salatalar'];
+  }
   if(productRes.data?.length || catRes.data?.length) {
     products = (productRes.data || []).map(mapRemoteProduct);
     if(!categories.length) categories = [...new Set(products.map(p=>p.cat).filter(Boolean))];
@@ -1433,7 +1386,7 @@ async function uploadProductImage(file,existingUrl){
 }
 function remoteProductPayload(p){
   return {
-    name:p.name, description:p.desc || '', category:p.cat, price:p.price,
+    name:p.name, description:p.desc || '', content:p.content || '', gramaj:p.gramaj || '', category:p.cat, price:p.price,
     image_url:p.img || null, is_active:true, tag:p.tag || '',
     portions:p.portions || [], extras:p.extras || [], allergens:p.allergens || []
   };
@@ -1444,6 +1397,8 @@ async function saveProduct(){
   const cat=(document.getElementById('pCat')?.value||'').trim();
   const priceText=(document.getElementById('pPrice')?.value||'').trim();
   const price=Number(priceText), desc=(document.getElementById('pDesc')?.value||'').trim();
+  const content=(document.getElementById('pContent')?.value||'').trim();
+  const gramaj=(document.getElementById('pGramaj')?.value||'').trim();
   const tag=(document.getElementById('pTag')?.value||'').trim();
   const url=(document.getElementById('pImg')?.value||'').trim();
   const file=document.getElementById('pImageFile')?.files?.[0] || null;
@@ -1466,7 +1421,7 @@ async function saveProduct(){
   try{
     const image=await uploadProductImage(file,url || old?.img || '');
     const allergens=[...document.querySelectorAll('#productForm input[name="allergen"]:checked')].map(x=>x.value);
-    const payload=remoteProductPayload({name,cat,price,desc,tag,img:image,portions,extras,allergens});
+    const payload=remoteProductPayload({name,cat,price,desc,content,gramaj,tag,img:image,portions,extras,allergens});
     const run=pl=>old?sb.from('products').update(pl).eq('id',old.id).select().single():sb.from('products').insert(pl).select().single();
     let result=await run(payload),allergenWarn=false;
     if(result.error&&/allergen/i.test(result.error.message||'')){const {allergens:_x,...rest}=payload;result=await run(rest);allergenWarn=!result.error;}
