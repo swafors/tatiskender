@@ -1165,6 +1165,9 @@ function orderedMenuCategories(){
 let selectedMenuCategory = null;
 function renderMenu(){
  const nav=document.getElementById('categoryGrid'),menu=document.getElementById('menu');
+ /* Reset transition state before every render. Otherwise the previous
+    category-exit animation keeps opacity:0 (forwards) and hides the next view. */
+ if(menu){menu.classList.remove('category-enter','category-exit');menu.style.opacity='';menu.style.filter='';menu.style.transform='';}
  const ordered=orderedMenuCategories();
  if(nav){
   if(selectedMenuCategory){
@@ -1183,7 +1186,7 @@ function renderMenu(){
       selectedMenuCategory=chosen;
       renderMenu();
       const menuEl=document.getElementById('menu');
-      if(menuEl){menuEl.classList.remove('category-enter');void menuEl.offsetWidth;menuEl.classList.add('category-enter');menuEl.scrollIntoView({behavior:'smooth',block:'start'});}
+      if(menuEl){menuEl.classList.remove('category-exit','category-enter');void menuEl.offsetWidth;menuEl.classList.add('category-enter');menuEl.scrollIntoView({behavior:'smooth',block:'start'});}
      },260);
     }else{
      selectedMenuCategory=chosen;renderMenu();
